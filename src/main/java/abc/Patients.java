@@ -398,7 +398,20 @@ public class Patients extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        // TODO add your handling code here:
+        // Action du bouton AJOUTER
+        try {
+            Entites.Patient p = new Entites.Patient();
+            p.setNom(jTextField1.getText());
+            p.setPrenom(jTextField2.getText());
+            p.setTelephone(jTextField4.getText());
+            // La date doit être au format AAAA-MM-JJ
+            p.setDateNaissance(java.sql.Date.valueOf(jTextField6.getText())); 
+            
+            new DAO.PatientDAO().save(p);
+            javax.swing.JOptionPane.showMessageDialog(this, "Patient ajouté avec succès !");
+        } catch (Exception ex) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Erreur lors de l'ajout : " + ex.getMessage(), "Erreur", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
