@@ -1,0 +1,13 @@
+# Fichiers compilés Java
+*.class
+
+# Dossiers de compilation NetBeans / Maven / Gradle
+/target/
+/build/
+/dist/
+
+# Fichiers de configuration IDE personnels
+/nbproject/private/
+*.iml
+.idea/
+.vscode/
